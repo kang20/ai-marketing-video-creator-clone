@@ -1,0 +1,22 @@
+# test 프로필 — main 의 application.yml(모듈 import 포함) 위에 테스트 값만 덮는다.
+# 이름이 application.yml 이면 main 의 것을 통째로 가려 import 를 여기 복제해야 했다.
+spring:
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+storage:
+  datasource:
+    core:
+      driver-class-name: org.h2.Driver
+      jdbc-url: jdbc:h2:mem:ytcreator;MODE=MySQL;DB_CLOSE_DELAY=-1
+      username: sa
+      password:
+
+# JWT 서명 키 — 테스트 전용 값. HS256 이라 32바이트 이상이어야 한다(짧으면 WeakKeyException 으로 기동 실패).
+# 운영 키와 무관한 공개 가능 문자열이다.
+auth:
+  jwt:
+    secret: test-only-hs256-secret-0123456789abcdef!

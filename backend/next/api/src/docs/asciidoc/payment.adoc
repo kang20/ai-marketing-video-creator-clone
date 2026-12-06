@@ -1,0 +1,39 @@
+== 결제 (payment)
+
+돈은 토스가 받고, 누가 무엇을 쓸 수 있는지는 서버가 기억한다. 요구 정본은 `backend/docs/requirements/payment.md` 다.
+
+=== 지급 — `POST /api/v1/payments/grant`
+
+결제된 주문을 이용권으로 바꾼다. 인증 필요.
+`processProductGrant` 콜백과 미결 주문 복원이 같은 엔드포인트를 쓰고, 횟수권·구독도 같은 엔드포인트다.
+무엇을 샀는지는 서버가 토스에 주문 상태를 물어 판별한다.
+
+operation::payment-grant[snippets='http-request,request-headers,request-fields,http-response,response-fields']
+
+* `sku` 를 요청에 싣지 않는다. 클라이언트의 주장으로 상품을 정하지 않는다.
+* 같은 주문을 몇 번 요청해도 한 번만 지급하고, 재요청도 200 `granted: true` 다.
+* 먼저 지급을 요청한 사용자가 주문의 소유자가 된다.
+* `productType` 은 화면 분기용이다 — `CREDIT`(횟수권) · `SUBSCRIPTION`(구독).
+
+=== 실패 처리
+
+operation::payment-grant-fail-in-progress[snippets='http-response']
+operation::payment-grant-fail-not-purchased[snippets='http-response']
+operation::payment-grant-fail-not-found[snippets='http-response']
+operation::payment-grant-fail-owned-by-other[snippets='http-response']
+operation::payment-grant-fail-upstream[snippets='http-response']
+
+**콜백 반환값은 200 일 때만 `true`, 그 외 전부 `false` 다.**
+`false` 는 결제 취소가 아니다 — 주문은 미결로 남아 복원 대상이 된다.
+
+|===
+| 응답 | 콜백 반환 | 프론트 행동
+
+| 200 | `true` | `completeProductGrant` 호출 후 진행
+| 409 `PAY_002` | `false` | 주문이 아직 진행 중이다. 복원에 맡긴다 — 재시도 루프 금지
+| 409 `PAY_003` | `false` | 결제가 완료되지 않았거나 환불된 주문. 재시도해도 같다
+| 404 `PAY_004` | `false` | 우리 미니앱의 주문이 아니다. 재시도 금지
+| 409 `PAY_005` | `false` | 다른 사용자에게 귀속된 주문. 복원 중이면 건너뛴다
+| 502 `PAY_006` | `false` | 토스에 주문 상태를 확인하지 못했다. 재시도 대상
+| 400 `COMMON_001` | `false` | `orderId` 누락·공백
+|===

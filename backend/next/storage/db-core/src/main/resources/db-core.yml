@@ -1,0 +1,54 @@
+# api 가 spring.config.import 로 끌어온다. 저장소 설정은 저장소 모듈이 갖는다.
+# 커넥션 풀 키는 spring.datasource 가 아니라 storage.datasource.core 다 — CoreDataSourceConfig 가 읽는다.
+spring:
+  flyway:
+    baseline-version: "202611131800"
+    baseline-on-migrate: ${FLYWAY_BASELINE_ON_MIGRATE:false}
+  jpa:
+    # 뷰 렌더링이 없다 — 열어 두면 커넥션이 요청 끝까지 잡혀 있고 지연이 커넥션 고갈로 번진다
+    open-in-view: false
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:validate}
+    properties:
+      hibernate:
+        format_sql: true
+
+storage:
+  datasource:
+    core:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      jdbc-url: ${DB_URL:jdbc:mysql://localhost:3307/ytcreator?serverTimezone=UTC&characterEncoding=UTF-8}
+      username: ${DB_USERNAME:root}
+      password: ${DB_PASSWORD:root}
+      pool-name: core-db-pool
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:validate}
+    properties:
+      hibernate:
+        format_sql: false
+
+# 기본값 없음 — 환경변수 누락 시 기동 실패(fail-fast)가 의도된 동작이다
+storage:
+  datasource:
+    core:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      jdbc-url: ${DB_URL}
+      username: ${DB_USERNAME}
+      password: ${DB_PASSWORD}
+      pool-name: core-db-pool
+      # 블루-그린으로 두 대가 동시에 붙는 구간이 있다 — 풀 크기는 그 합이 DB 상한을 넘지 않아야 한다
+      maximum-pool-size: 10

@@ -1,0 +1,14 @@
+# 코드에 없는 이름 검사에서 뺄 이름 — 프로젝트 밖 타입 · 도구 이름. 한 줄에 하나
+RuntimeException
+IllegalStateException
+IllegalArgumentException
+UnsupportedOperationException
+NullPointerException
+WebFetch
+WebSearch
+ToolSearch
+MySQL
+AdMob
+JavaType
+FlywayException
+MetricEvent

@@ -1,0 +1,16 @@
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+out/
+*.log
+.idea/
+*.iml
+.env
+**/.env
+secrets.env
+.admin-key*
+*.pem
+*.p12
+*.key
+__pycache__/
+*.pyc

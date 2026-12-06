@@ -1,0 +1,33 @@
+# api 가 spring.config.import 로 끌어온다. 로깅 설정이 애플리케이션 설정과 섞이지 않게 여기 모은다.
+logging:
+  level:
+    # ⚠️ 익명키 유출 방지 — 내리지 마라. Tomcat 은 DEBUG 에서 수신 요청을 통째로 덤프하고
+    # 그 안에 X-Anonymous-Key 원문이 들어 있다. 우리 필터가 값을 읽기도 전이라 코드로는 막을 수 없다.
+    org.apache.coyote: INFO
+    # ⚠️ 익명키 유출 방지 — 올리지 마라. UNIQUE 위반 메시지에 위반한 값이 그대로 들어간다.
+    # 우리 설계는 UNIQUE 위반을 정상 경쟁 신호로 쓰므로 이 로그는 원래 소음이다.
+    org.hibernate.orm.jdbc.error: "OFF"
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+logging:
+  config: classpath:logback/logback-local.xml
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+logging:
+  config: classpath:logback/logback-dev.xml
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+logging:
+  config: classpath:logback/logback-live.xml

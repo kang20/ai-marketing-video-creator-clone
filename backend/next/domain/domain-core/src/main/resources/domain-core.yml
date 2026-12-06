@@ -1,0 +1,48 @@
+spring:
+  task:
+    execution:
+      mode: force
+
+payment:
+  one-time:
+    sku: ${YTCREATOR_PAYMENT_ONETIME_SKU:}
+  subscription:
+    sku: ${YTCREATOR_PAYMENT_SUBSCRIPTION_SKU:}
+  toss:
+    enabled: ${YTCREATOR_PAYMENT_TOSS_ENABLED:false}
+    base-url: ${YTCREATOR_PAYMENT_TOSS_BASE_URL:https://apps-in-toss-api.toss.im}
+
+subscription:
+  webhook:
+    secret: ${TOSS_WEBHOOK_SECRET:}
+
+job:
+  queue:
+    enabled: ${SUBTITLE_QUEUE_ENABLED:false}
+    work-stream: "ytcreator:{product}:work"
+    done-stream: "ytcreator:{product}:done"
+    work-max-length: 1000
+    group: ytcreator-server
+    consumer: ${HOSTNAME:server-1}
+
+alarm:
+  enabled: ${ALARM_ENABLED:false}
+  base-url: ${ALARM_BASE_URL:https://apps-in-toss-api.toss.im}
+  template-codes:
+    SCRIPT_READY: ${ALARM_TEMPLATE_SCRIPT_READY:}
+    VIDEO_READY: ${ALARM_TEMPLATE_VIDEO_READY:}
+    JOB_FAILED: ${ALARM_TEMPLATE_JOB_FAILED:}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  ssl:
+    bundle:
+      jks:
+        toss-partner:
+          keystore:
+            location: file:/etc/ytcreator/certs/toss-partner.p12
+            password: ${YTCREATOR_PAYMENT_TOSS_KEYSTORE_PASSWORD:}
+            type: PKCS12

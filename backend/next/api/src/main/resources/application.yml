@@ -1,0 +1,20 @@
+server:
+  forward-headers-strategy: native
+
+spring:
+  application:
+    name: ytcreator-backend
+
+  profiles:
+    default: local
+
+  # 각 모듈의 설정은 그 모듈이 갖는다 — 여기서 끌어오기만 한다
+  config:
+    import:
+      - classpath:domain-auth.yml
+      - classpath:domain-core.yml
+      - classpath:db-core.yml
+      - classpath:redis-core.yml
+      - classpath:object-core.yml
+      - classpath:logging.yml
+      - classpath:monitoring.yml

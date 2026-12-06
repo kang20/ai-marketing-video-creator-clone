@@ -1,0 +1,12 @@
+== 이용권 (entitlement)
+
+횟수권 잔고와 기간권(구독) 상태를 함께 보여 준다. 요구 정본은 `backend/docs/requirements/entitlement.md` 다.
+
+=== 이용권 조회 — `GET /api/v1/entitlements`
+
+인증 필요. 내 이용권만 조회된다. 조회는 잔고를 바꾸지 않는다.
+
+operation::entitlement-find[snippets='http-request,request-headers,http-response,response-fields']
+
+* `usable` 은 작업 열기(`POST /api/v1/jobs/subtitles`)와 같은 규칙이다. `false` 여도 열기를 막지는 않으며, 열면 `PAY_001` · `PAY_007` 로 거부된다.
+* `subscription.standing` 이 `STALE` 이면 SDK `getSubscriptionInfo` 로 읽은 값으로 재확인(`POST /api/v1/subscriptions/recheck`)한 뒤 다시 조회한다.

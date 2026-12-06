@@ -1,0 +1,496 @@
+[
+  {
+    "id": null,
+    "word": "Auth(인증)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "토스 인증 코드를 교환해 얻은 익명키로 사용자를 등록하고, 토큰으로 요청의 사용자를 식별하는 일",
+    "tags": [
+      "ytcreator",
+      "auth"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "AnonymousKeyAuthCode(인증 코드)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "미니앱이 토스 SDK 로 발급받아 로그인에 내는 일회용 코드. 300초 안에 한 번만 익명키로 교환할 수 있다",
+    "tags": [
+      "ytcreator",
+      "auth"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "CodeLogin(인증 코드 로그인)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "인증 코드를 토스에 교환해 얻은 익명키로 하는 로그인. 신규 등록은 이 로그인에서만 된다",
+    "tags": [
+      "ytcreator",
+      "auth"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "AnonymousKeyLogin(익명키 원문 로그인)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "클라이언트가 보낸 익명키 원문을 형식만 보고 믿는 구버전 로그인. 기존 사용자만 받는다",
+    "tags": [
+      "ytcreator",
+      "auth"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "AuthUser(사용자)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "익명키로 등록된 우리 서비스의 사용자. 사용자 식별자 · 익명키 · 닉네임 · 처음 등록된 시각을 갖는다",
+    "tags": [
+      "ytcreator",
+      "auth"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "Nickname(닉네임)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "사용자가 등록될 때 서버가 자동으로 만들어 주는, 사용자마다 다른 이름. 한 번 정해지면 바뀌지 않는다",
+    "tags": [
+      "ytcreator",
+      "auth"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "TokenPair(토큰 쌍)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "access 와 refresh 한 쌍으로 인증하는 방식. 로그인과 갱신 때마다 새 쌍을 발급한다",
+    "tags": [
+      "ytcreator",
+      "auth"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "AccessToken(access)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "사용자 식별자를 담아 요청마다 내는 토큰. 30분 뒤 만료되고 저장하지 않는다",
+    "tags": [
+      "ytcreator",
+      "auth"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "RefreshToken(refresh)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "새 토큰 쌍을 받을 때 내는 추측할 수 없는 임의 값. 30일 뒤 만료되고, 한 번 쓰면 폐기되며, 해시만 저장한다",
+    "tags": [
+      "ytcreator",
+      "auth"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "Credit(횟수권)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "단건 결제로 얻는 1회 이용권",
+    "tags": [
+      "ytcreator",
+      "credit"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "CreditBalance(횟수권 잔고)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "사용자가 지금 가진 횟수권의 개수. 사용자마다 하나이고 음수가 되지 않는다",
+    "tags": [
+      "ytcreator",
+      "credit"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "CreditHistory(횟수권 지급 이력)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "횟수권을 지급할 때마다 쌓는 기록. 주문마다 하나이고 고치거나 지우지 않는다",
+    "tags": [
+      "ytcreator",
+      "credit"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "ManualGrant(수동 지급)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "운영자가 주문 없이 횟수권을 지급하는 일. 요청마다 새로 지급하고 지급 이력에 지급한 운영자가 남는다",
+    "tags": [
+      "ytcreator",
+      "credit"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "GrantId(지급 식별자)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "수동 지급마다 서버가 새로 만드는 식별자. 지급 이력의 주문 식별자 자리에 담긴다",
+    "tags": [
+      "ytcreator",
+      "credit"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "Entitlement(이용권)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "작업을 이용할 수 있는 권리. 횟수권과 기간권을 아우른다",
+    "tags": [
+      "ytcreator",
+      "entitlement"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "EntitlementUsage(이용 기록)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "이용마다 남기는 기록. 누가 · 어떤 이용 키로 · 어떤 이용권으로 이용했고 지금 어느 이용 상태인지 담는다. 지우지 않는다",
+    "tags": [
+      "ytcreator",
+      "entitlement"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "UsageKey(이용 키)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "이용 하나를 가리키는 숫자. 이용 기록에서 하나뿐이고, 이용권은 그 뜻을 모른다",
+    "tags": [
+      "ytcreator",
+      "entitlement"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "UsageState(이용 상태)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "이용 기록의 상태. 예약 · 확정 · 반환 셋이다",
+    "tags": [
+      "ytcreator",
+      "entitlement"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "Reserve(이용 예약)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "이용 가능 판정과 함께 이용권을 잡아 두는 일. 횟수권이면 잔고가 1 줄어든다",
+    "tags": [
+      "ytcreator",
+      "entitlement"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "Confirm(이용 확정)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "예약한 이용을 소진으로 굳히는 일. 잔고는 다시 바뀌지 않는다",
+    "tags": [
+      "ytcreator",
+      "entitlement"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "Release(이용 반환)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "예약한 이용을 풀어 돌려주는 일. 횟수권이면 잔고를 1 돌려준다",
+    "tags": [
+      "ytcreator",
+      "entitlement"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "Subscription(구독)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "매월 자동 갱신되는 계약. 주문 하나에 하나이고 기간권을 만든다",
+    "tags": [
+      "ytcreator",
+      "subscription"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "Subscription(기간권)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "구독이 살아 있는 동안 횟수권을 차감하지 않고 작업을 이용하는 이용권",
+    "tags": [
+      "ytcreator",
+      "subscription"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "SubscriptionStatus(구독 상태)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "토스의 어휘 그대로인 구독의 상태. 활성 · 결제 실패 유예 · 보류 · 일시정지 · 만료 · 회수 여섯이다",
+    "tags": [
+      "ytcreator",
+      "subscription"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "Webhook(웹훅)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "구독 상태가 바뀌면 토스 서버가 보내는 통지. 진위 · 이벤트 종류 · 형식 순으로 본다",
+    "tags": [
+      "ytcreator",
+      "subscription"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "Stale(상태 미확인)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "활성 구독이 만료 시각에 만료 완충을 더한 시각이 지나도록 다음 웹훅이 없는 상태. 구독 상태가 아니라 우리가 판정한 것이다",
+    "tags": [
+      "ytcreator",
+      "subscription"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "Recheck(재확인)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "사용자가 토스 앱에서 읽은 구독 정보로 상태 미확인인 구독을 임시로 보정하는 일",
+    "tags": [
+      "ytcreator",
+      "subscription"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "ExpiryBuffer(만료 완충)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "만료 시각 뒤에 더 기다리는 3일. 기간권 판정과 상태 미확인 판정이 함께 쓴다",
+    "tags": [
+      "ytcreator",
+      "subscription"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "Job(작업)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "사용자가 상품 하나의 결과물을 받기까지의 처리 단위. 상품마다 자기 상태 기계를 갖고, 소유권 · 이용권 · 재개 · 마감은 작업 단위로 공통 적용한다",
+    "tags": [
+      "ytcreator",
+      "job"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "JobFailed(실패 사건)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "작업이 실패 상태로 들어갈 때 job 이 내는 사건. 작업 번호 · 사용자 식별자 · 상품 · 실패 예외를 싣고, 귀책에 따라 서버 귀책 실패와 방치 실패로 나뉜다",
+    "tags": [
+      "ytcreator",
+      "job"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "AlarmHistory(알림 이력)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "알림 하나를 보낸 기록. 알림 대상 · 알림 키 · 사용자 · 발송 코드 · 발송 결과 · 실패 사유 · 발송 시각을 담고, 알림 대상과 알림 키의 쌍마다 하나다. 지우지 않는다",
+    "tags": [
+      "ytcreator",
+      "alarm"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "Notice(알림 키)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "무엇을 알리는가. 상품이 체인에 정해 완료 사건 · 실패 사건에 싣는다. 목록은 core-model 에 있고 키마다 발송 코드가 하나다",
+    "tags": [
+      "ytcreator",
+      "alarm"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "JOB_FAILED(실패 알림)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "실패한 작업을 알리는 알림 키. 어느 귀책에 붙일지는 상품이 정한다",
+    "tags": [
+      "ytcreator",
+      "alarm"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "AlarmSubject(알림 대상)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "알림이 가리키는 것. 작업 번호가 들어오지만 alarm 은 그 뜻을 모른다",
+    "tags": [
+      "ytcreator",
+      "alarm"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "DispatchOutcome(발송 결과)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "토스가 발송을 접수했는지. 접수 · 접수 안 됨 둘이다",
+    "tags": [
+      "ytcreator",
+      "alarm"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "LastAccessedAt(최근 접속 시각)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "그 사용자에게 마지막으로 refresh 토큰을 발급한 시각. 로그인과 갱신 때 바뀐다",
+    "tags": [
+      "ytcreator",
+      "admin"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "ForceRelogin(강제 재로그인)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "MASTER 가 한 사용자의 refresh 토큰을 모두 폐기해 다시 로그인하게 하는 일",
+    "tags": [
+      "ytcreator",
+      "admin"
+    ],
+    "createdAt": 1795281719435
+  },
+  {
+    "id": null,
+    "word": "PendingOrderRecheck(미결 주문 재확인)",
+    "sourceLanguage": "en",
+    "targetLanguage": "ko",
+    "phonetic": null,
+    "explanation": "MASTER 가 사용자와 주문 식별자를 지정해 토스에 주문을 확인하고 그 사용자에게 지급하는 일",
+    "tags": [
+      "ytcreator",
+      "admin"
+    ],
+    "createdAt": 1795281719435
+  }
+]

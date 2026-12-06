@@ -1,0 +1,56 @@
+== 자막 (subtitle)
+
+영상 원본을 올리면 워커가 대본을 만들고, 사용자가 대본을 확정하면 자막을 만든다.
+자막은 작업(job)의 상품이다 — 조회·목록은 작업 절을 쓴다. 요구 정본은 `backend/docs/requirements/subtitle.md` 다.
+
+|===
+| 상태 | 뜻
+
+| `CREATED` | 작업을 열었다. 원본 업로드를 기다린다
+| `REQUEST_SCRIPT` | 워커가 대본을 만드는 중
+| `COMPLETED_SCRIPT` | 대본 완성. 사용자 확정을 기다린다
+| `REQUEST_SUBTITLE` | 워커가 자막을 만드는 중
+| `COMPLETED_SUBTITLE` | 자막 완성
+| `FAILURE` | 실패. 사유는 작업 조회의 `failure`
+|===
+
+=== 작업 열기 — `POST /api/v1/jobs/subtitles`
+
+인증 필요. 이용권을 하나 예약하고 원본을 올릴 주소를 돌려준다.
+
+operation::subtitle-open[snippets='http-request,request-headers,http-response,response-fields']
+
+* `uploadUrl` 로 원본을 직접 올린 뒤 업로드 완료를 알린다.
+
+operation::subtitle-open-fail-no-pass[snippets='http-response']
+
+=== 업로드 완료 — `POST /api/v1/jobs/subtitles/{jobId}/source`
+
+인증 필요. 원본이 저장소에 있으면 워커에게 대본 생성을 맡긴다.
+
+operation::subtitle-complete-upload[snippets='http-request,path-parameters,request-headers,http-response,response-fields']
+
+* 워커의 처리를 기다리지 않고 바뀐 상태를 바로 답한다. 이후 진행은 작업 조회로 본다.
+* 이미 넘어간 작업이나 실패한 작업에 다시 보내면 오류 없이 현재 상태를 돌려준다.
+
+operation::subtitle-complete-upload-fail-not-uploaded[snippets='http-response']
+operation::subtitle-complete-upload-fail-not-found[snippets='http-response']
+
+=== 확정 — `POST /api/v1/jobs/subtitles/{jobId}/confirm`
+
+인증 필요. `COMPLETED_SCRIPT` 상태의 대본을 확정하고 자막 생성을 맡긴다.
+
+operation::subtitle-confirm[snippets='http-request,path-parameters,request-headers,http-response,response-fields']
+
+* 대본 생성 완료가 아닌 작업에 보내면 오류 없이 현재 상태를 돌려준다.
+
+=== 실패 처리
+
+|===
+| 응답 | 프론트 행동
+
+| 403 `PAY_001` | 이용권이 없다. 결제 화면으로 안내
+| 403 `PAY_007` | 구독 상태를 모른다. 재확인(`POST /api/v1/subscriptions/recheck`) 후 다시 요청
+| 404 `SUBTITLE_001` | 없는 작업이거나 남의 작업
+| 409 `JOB_002` | 원본이 저장소에 없다. 업로드를 마친 뒤 다시 알린다
+|===

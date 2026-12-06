@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  로컬 — 사람이 읽는다. 색을 쓰고 SQL 을 보여준다.
+  [%X{requestId:-}] 는 MDC 키 계약이다(docs/ops/logging.md §3.3) — 세 환경 모두 같은 자리에 둔다.
+-->
+<configuration>
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<charset>UTF-8</charset>
+			<pattern>%d{HH:mm:ss.SSS} %highlight(%5p) [%X{requestId:-}] %cyan(%logger{36}) - %msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<logger name="org.hibernate.SQL" level="DEBUG"/>
+
+	<root level="INFO">
+		<appender-ref ref="CONSOLE"/>
+	</root>
+</configuration>

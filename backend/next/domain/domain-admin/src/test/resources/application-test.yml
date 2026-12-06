@@ -1,0 +1,22 @@
+spring:
+  config:
+    import:
+      - classpath:db-core.yml
+      - classpath:logging.yml
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+storage:
+  datasource:
+    core:
+      driver-class-name: org.h2.Driver
+      jdbc-url: jdbc:h2:mem:domainadmin;MODE=MySQL;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+      username: sa
+      password:
+
+auth:
+  jwt:
+    secret: test-only-hs256-secret-0123456789abcdef!

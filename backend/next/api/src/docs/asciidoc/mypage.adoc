@@ -1,0 +1,17 @@
+== 마이페이지 (mypage)
+
+내 정보 · 작업 수 · 이용권을 한 번에 보여 준다. 요구 정본은 `backend/docs/requirements/mypage.md` 다.
+
+=== 마이페이지 조회 — `GET /api/v1/mypage`
+
+인증 필요. 내 것만 조회된다. 조회는 아무것도 바꾸지 않는다.
+
+operation::mypage-find[snippets='http-request,request-headers,http-response,response-fields']
+
+* 닉네임 · 처음 등록된 시각은 내 정보 조회(`GET /api/v1/users/me`)와, 횟수권 잔고 · 기간권 상태는 이용권 조회(`GET /api/v1/entitlements`)와 같은 값이다.
+* 응답에 사용자 식별자 · 익명키는 없다.
+* 담을 값 중 하나라도 읽지 못하면 일부 값 없이 오류로 답한다.
+
+==== 실패 — 토큰 없음
+
+operation::mypage-find-fail-unauthorized[snippets='http-response,response-fields']

@@ -1,0 +1,17 @@
+# api 가 spring.config.import 로 끌어온다.
+# 외부로는 Caddy 가 /actuator/* 를 403 차단하고, 수집은 SSH 터널로만 접근한다.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: never
+  # Grafana 알림 룰의 application= 셀렉터가 이 태그를 잡는다. 없으면 알림이 아무것도 못 잡는다.
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        "[http.server.requests]": true

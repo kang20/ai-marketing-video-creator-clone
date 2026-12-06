@@ -1,0 +1,35 @@
+== 작업 (job)
+
+상품(자막 등)에 공통인 작업 조회. 요구 정본은 `backend/docs/requirements/job.md` 다.
+
+=== 작업 조회 — `GET /api/v1/jobs/{jobId}`
+
+인증 필요. 내 작업만 조회된다.
+
+operation::job-detail[snippets='http-request,path-parameters,request-headers,http-response,response-fields']
+
+* `state` 값은 상품마다 다르다 — 자막은 자막 절을 본다.
+* `links` 는 지금 상태에서 내려받을 수 있는 산출물이다. 해당하는 것이 없으면 빈 배열이다.
+
+==== 실패한 작업
+
+처리 실패는 오류가 아니라 작업의 상태와 실패 사유로 답한다.
+
+operation::job-detail-failed[snippets='http-response']
+
+==== 실패 처리
+
+operation::job-detail-fail-not-found[snippets='http-response']
+
+|===
+| 응답 | 뜻
+
+| 200 | 작업 상태. 실패한 작업도 200 이다
+| 404 `SUBTITLE_001` | 없는 작업이거나 남의 작업
+|===
+
+=== 작업 목록 — `GET /api/v1/jobs`
+
+인증 필요. 내 작업을 최근 순으로 답한다.
+
+operation::job-list[snippets='http-request,request-headers,http-response,response-fields']

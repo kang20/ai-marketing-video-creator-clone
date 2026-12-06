@@ -1,0 +1,159 @@
+== 운영자 (admin)
+
+운영자 계정 · 운영자 키 · 기능 권한 · 감사 기록과 사용자 · 횟수권 · 주문 · 구독 운영 기능. 요구 정본은 `backend/docs/requirements/admin.md` 다.
+
+[IMPORTANT]
+====
+**프론트(미니앱)가 부르는 API 가 아니다.** 운영 클라이언트(관리 MCP 서버)가 부른다.
+운영자는 사용자와 별개다 — 사용자 토큰으로는 운영자 경로를, 운영자 키로는 사용자 경로를 통과하지 못한다.
+====
+
+=== 인증 · 권한
+
+|===
+| 항목 | 규칙
+
+| 헤더 | `X-Admin-Key: {운영자 키 원문}` — 이 헤더로만 받는다. 쿼리 · 본문 · `Authorization` 에 실으면 키가 없는 것과 같다
+| 판정 순서 | 키 인증이 먼저다. 유효한 키가 없으면 어떤 경로 · 메서드 · 본문이든 같은 401 이다 — 없는 경로 · 틀린 메서드 · 본문 오류는 인증된 뒤에만 드러난다
+| 키 형식 | `ytca_` + Base62 43자. 만료 없음. 폐기 · 재발급하면 이전 키는 즉시 쓸 수 없다
+| 등급 | `MASTER` 는 모든 기능을 쓴다. `OPERATOR` 는 MASTER 가 기능마다 켜 준 것만 쓴다. 새 OPERATOR 와 MASTER 에서 내려간 OPERATOR 는 전부 꺼짐
+| MASTER 전용 | 계정 관리 · 기능 권한 관리 · 강제 재로그인. OPERATOR 에게 켤 수 없다
+| OPERATOR 에게 켤 수 있는 기능 | `user.view` 사용자 찾기 · `credit.view` 횟수권 조회 · `credit.grant` 횟수권 수동 지급 · `order.view` 주문 조회 · `subscription.view` 구독 조회
+| 사유 | 데이터를 바꾸는 엔드포인트는 본문에 `reason`(필수, 500자 이하)을 받는다. 비었거나 길면 본문을 읽는 단계에서 400 이고 아무것도 바꾸지 않는다
+| 감사 기록 | 모든 운영자 요청(거부 포함)을 운영자 · 시각 · 기능 · 대상 · 결과 · 사유로 남긴다. 대상은 경로의 계정 · 기능과 바뀐 값(새 등급 · 켬 끔, 생성이면 새 계정)이다
+| 실패 제한 | 같은 IP 에서 키 인증 실패가 1분에 10회를 넘으면 그 IP 의 운영자 요청을 10분간 429 로 거부한다
+|===
+
+[NOTE]
+====
+첫 MASTER 는 API 로 만들 수 없다. 저장소에 직접 넣는다 — 테이블은 Flyway 마이그레이션 `backend/next/storage/db-core/src/main/resources/db/migration/V202611132201__admin_create_admin_accounts.sql` 이 만든 `admin_accounts` 다.
+`grade` 는 `MASTER`, `status` 는 `ACTIVE`, `created_at` · `updated_at` 은 넣는 시각(기본값이 없다), `key_hash` 는 키 원문(`ytca_` + Base62 43자)의 SHA-256 소문자 hex 64자다. 원문은 저장소에 넣지 않는다.
+이 행은 운영 데이터라 마이그레이션 파일로 싣지 않는다 — 스키마 변경 규칙은 `backend/docs/rule/migration.md` 다.
+====
+
+==== 공통 실패
+
+operation::admin-fail-unauthenticated[snippets='http-response']
+operation::admin-fail-forbidden[snippets='http-response']
+operation::admin-fail-blocked[snippets='http-response']
+operation::admin-fail-no-reason[snippets='http-response,response-fields']
+
+|===
+| 응답 | 뜻
+
+| 401 `AUTH_001` | 키 없음 · 틀린 키 · 폐기된 계정의 키. 셋을 구분하지 않는다
+| 403 `AUTH_003` | 인증은 됐지만 그 기능 권한이 없다
+| 429 `AUTH_006` | 이 IP 의 인증 실패가 많다. 10분 뒤 다시 시도한다
+| 400 `COMMON_001` | 사유가 없거나 필수 값이 없다. 아무것도 바꾸지 않았다
+|===
+
+=== 운영자 계정 만들기 — `POST /api/v1/admin/accounts`
+
+기능 키 `account.create` (MASTER 전용). 키 원문은 **이 응답에서 한 번만** 보인다 — 잃어버리면 재발급한다.
+
+operation::admin-account-create[snippets='http-request,request-headers,request-fields,http-response,response-fields']
+
+=== 키 재발급 — `POST /api/v1/admin/accounts/{accountId}/key`
+
+기능 키 `account.key-reissue` (MASTER 전용). 이전 키는 즉시 쓸 수 없다.
+
+operation::admin-account-key-reissue[snippets='http-request,path-parameters,request-fields,http-response,response-fields']
+
+=== 운영자 계정 폐기 — `POST /api/v1/admin/accounts/{accountId}/revoke`
+
+기능 키 `account.revoke` (MASTER 전용). 폐기된 계정은 다시 쓸 수 없다.
+
+operation::admin-account-revoke[snippets='http-request,path-parameters,request-fields,http-response']
+
+=== 등급 변경 — `PUT /api/v1/admin/accounts/{accountId}/grade`
+
+기능 키 `account.grade-change` (MASTER 전용). 그 운영자의 다음 요청부터 바뀐 등급으로 판정한다. MASTER 를 OPERATOR 로 내리면 그 계정의 기능은 모두 꺼진다.
+
+operation::admin-account-grade-change[snippets='http-request,path-parameters,request-fields,http-response']
+
+==== 실패 처리
+
+operation::admin-account-fail-last-master[snippets='http-response']
+operation::admin-account-fail-not-found[snippets='http-response']
+
+|===
+| 응답 | 뜻
+
+| 409 `ADMIN_001` | 마지막 남은 MASTER 를 폐기하거나 OPERATOR 로 바꾸려 했다. 계정은 그대로다
+| 404 `ADMIN_002` | 없는 계정이거나 이미 폐기된 계정이다
+|===
+
+=== 기능 권한 켜기 · 끄기 — `PUT /api/v1/admin/accounts/{accountId}/permissions/{feature}`
+
+기능 키 `permission.change` (MASTER 전용). OPERATOR 한 명의 기능 하나를 켜거나 끈다. 다음 요청부터 반영된다.
+
+operation::admin-permission-change[snippets='http-request,path-parameters,request-fields,http-response']
+
+==== 실패 처리
+
+operation::admin-permission-change-fail-not-grantable[snippets='http-response']
+
+|===
+| 응답 | 뜻
+
+| 400 `COMMON_001` | MASTER 전용 기능 · 없는 기능이거나 대상이 OPERATOR 가 아니다
+| 404 `ADMIN_002` | 없는 계정이거나 이미 폐기된 계정이다
+|===
+
+=== 사용자 찾기 — `GET /api/v1/admin/users`
+
+기능 키 `user.view`. 닉네임이나 사용자 식별자 중 하나로 사용자 한 명을 찾는다. 둘 다 주거나 둘 다 비우면 400 `COMMON_001` 이다. 응답에 익명키는 없다.
+
+operation::admin-user-find[snippets='http-request,query-parameters,http-response,response-fields']
+
+==== 실패 처리
+
+operation::admin-user-fail-not-found[snippets='http-response']
+
+|===
+| 응답 | 뜻
+
+| 404 `ADMIN_003` | 그 사용자 식별자 · 닉네임의 사용자가 없다. 아래 사용자 대상 엔드포인트도 같다
+| 400 `COMMON_001` | 사용자 식별자와 닉네임을 둘 다 줬거나 둘 다 비웠다
+|===
+
+=== 강제 재로그인 — `POST /api/v1/admin/users/{userId}/force-relogin`
+
+기능 키 `user.force-relogin` (MASTER 전용). 그 사용자의 refresh 토큰을 모두 폐기한다 — 그 뒤 갱신은 `AUTH_005` 이고 다시 로그인해야 한다. 이미 발급한 access 토큰은 만료될 때까지 쓸 수 있다.
+
+operation::admin-user-force-relogin[snippets='http-request,path-parameters,request-fields,http-response']
+
+=== 횟수권 조회 — `GET /api/v1/admin/users/{userId}/credits`
+
+기능 키 `credit.view`. 잔고 · 지급 이력 · 횟수권 이용 기록을 본다. 지급 이력과 이용 기록은 최근 것부터 각각 50건까지다. 지급 이력의 `type` 은 주문 지급(`ORDER`) · 운영자 수동 지급(`MANUAL`) · 가입 지급(`SIGNUP`) 이고, 운영자는 수동 지급에만 있다.
+
+operation::admin-credit-find[snippets='http-request,path-parameters,http-response,response-fields']
+
+=== 횟수권 수동 지급 — `POST /api/v1/admin/users/{userId}/credits`
+
+기능 키 `credit.grant`. 주문 없이 1~10개를 지급한다. 요청마다 새로 지급한다 — 같은 요청을 두 번 보내면 두 번 지급된다. 지급 이력에는 서버가 만든 지급 식별자와 지급한 운영자가 남고, 결제 지급 기록은 남지 않는다.
+
+operation::admin-credit-grant[snippets='http-request,path-parameters,request-fields,http-response,response-fields']
+
+==== 실패 처리
+
+operation::admin-credit-grant-fail-count[snippets='http-response']
+
+|===
+| 응답 | 뜻
+
+| 400 `COMMON_001` | 개수가 없거나 1 미만 · 10 초과다. 사유가 없어도 같다. 아무것도 바뀌지 않는다
+| 404 `ADMIN_003` | 없는 사용자다. 아무것도 바뀌지 않는다
+|===
+
+=== 주문 조회 — `GET /api/v1/admin/users/{userId}/orders`
+
+기능 키 `order.view`. 그 사용자에게 지급한 주문만 최근 것부터 나온다. 지급되지 않은 주문은 토스에만 있어 여기 없다.
+
+operation::admin-order-find[snippets='http-request,path-parameters,http-response,response-fields']
+
+=== 구독 조회 — `GET /api/v1/admin/users/{userId}/subscriptions`
+
+기능 키 `subscription.view`. 구독 계약과 상태 변화 이력을 최근 것부터 본다. 서버가 받은 마지막 상태이고 토스에 묻지 않는다. 구독이 없으면 둘 다 빈 배열이다.
+
+operation::admin-subscription-find[snippets='http-request,path-parameters,http-response,response-fields']

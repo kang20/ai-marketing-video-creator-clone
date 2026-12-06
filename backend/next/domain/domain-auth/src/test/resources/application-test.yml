@@ -1,0 +1,24 @@
+# domain-auth 는 main 의 application.yml 이 없다 — 저장소·로깅 설정을 끌어오고 인증 키는 테스트 값을 직접 준다.
+# domain-auth.yml 을 import 하면 import 쪽이 이겨 빈 서명 키가 테스트 값을 덮는다.
+spring:
+  config:
+    import:
+      - classpath:db-core.yml
+      - classpath:logging.yml
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+storage:
+  datasource:
+    core:
+      driver-class-name: org.h2.Driver
+      jdbc-url: jdbc:h2:mem:domainauth;MODE=MySQL;DB_CLOSE_DELAY=-1
+      username: sa
+      password:
+
+auth:
+  jwt:
+    secret: test-only-hs256-secret-0123456789abcdef!

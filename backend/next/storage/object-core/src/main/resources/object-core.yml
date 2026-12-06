@@ -1,0 +1,7 @@
+storage:
+  object:
+    enabled: ${OBJECT_STORAGE_ENABLED:false}
+    region: ${OCI_REGION:}
+    namespace: ${OCI_OBJECT_NAMESPACE:}
+    bucket: ${OCI_OBJECT_BUCKET:}
+    link-ttl: 15m

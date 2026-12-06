@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  운영 — 컨테이너 stdout 을 수집기가 읽는다. 파일로 쓰지 않는다(블루-그린으로 컨테이너가 사라진다).
+  스레드 이름을 함께 남긴다 — 스케줄러·큐 소비자는 requestId 가 없어서 그것이 유일한 단서다.
+-->
+<configuration>
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<charset>UTF-8</charset>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%X{requestId:-}] [%t] %logger{40} - %msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<root level="INFO">
+		<appender-ref ref="CONSOLE"/>
+	</root>
+</configuration>

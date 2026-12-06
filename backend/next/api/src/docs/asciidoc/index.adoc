@@ -1,0 +1,30 @@
+= ytcreator API 문서
+:doctype: book
+:icons: font
+:source-highlighter: highlightjs
+:toc: left
+:toclevels: 2
+:sectlinks:
+
+이 문서는 `backend/next` 컨트롤러 테스트(Spring REST Docs)의 스니펫으로 만든다.
+요청·응답 예시와 필드 표는 테스트가 실제로 주고받은 값이다. 규칙의 정본은 `backend/docs/requirements/{domain}.md` 다.
+
+include::common.adoc[]
+
+include::auth.adoc[]
+
+include::payment.adoc[]
+
+include::subscription.adoc[]
+
+include::entitlement.adoc[]
+
+include::mypage.adoc[]
+
+include::job.adoc[]
+
+include::subtitle.adoc[]
+
+include::tts.adoc[]
+
+include::admin.adoc[]
